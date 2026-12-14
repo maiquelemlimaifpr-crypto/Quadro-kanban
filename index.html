@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KanbanFlow - Gestão de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Desenrola</h1>
+        <p>Menos caos, mais entrega</p>
+    </header>
+
+    <main class="container">
+      
+        <section class="painel-superior">
+            <div class="card-painel">
+                <h2 id="titulo-form">Nova Tarefa</h2>
+                <form id="form-tarefa">
+                    <input type="hidden" id="tarefa-id">
+                    
+                    <div class="campo">
+                        <label for="titulo">Título:</label>
+                        <input type="text" id="titulo" required placeholder="Ex: Treinar de manhã">
+                    </div>
+
+                    <div class="campo">
+                        <label for="descricao">Descrição:</label>
+                        <textarea id="descricao" rows="2" required placeholder="Detalhes do objetivo..."></textarea>
+                    </div>
+
+                    <div class="linha-dupla">
+                        <div class="campo">
+                            <label for="prioridade">Prioridade:</label>
+                            <select id="prioridade" required>
+                                <option value="">Selecione...</option>
+                                <option value="baixa">Baixa</option>
+                                <option value="media">Média</option>
+                                <option value="alta">Alta</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="prazo">Prazo:</label>
+                            <input type="date" id="prazo" required>
+                        </div>
+                    </div>
+
+                    <div class="botoes-form">
+                        <button type="submit" id="btn-salvar">Salvar Tarefa</button>
+                        <button type="button" id="btn-cancelar" class="oculto">Cancelar Edição</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-painel grafico-container">
+                <h2>Distribuição de Tarefas</h2>
+                <div class="canvas-wrapper">
+                    <canvas id="grafico-kanban"></canvas>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="quadro-kanban">
+            <div class="coluna">
+                <div class="cabecalho-coluna">
+                    <h3>A fazer</h3>
+                    <span class="badge" id="cont-a-fazer">0</span>
+                </div>
+                <div class="lista-tarefas" id="col-a-fazer"></div>
+            </div>
+
+            <div class="coluna">
+                <div class="cabecalho-coluna">
+                    <h3>Em andamento</h3>
+                    <span class="badge" id="cont-em-andamento">0</span>
+                </div>
+                <div class="lista-tarefas" id="col-em-andamento"></div>
+            </div>
+
+            <div class="coluna">
+                <div class="cabecalho-coluna">
+                    <h3>Concluídas</h3>
+                    <span class="badge" id="cont-concluidas">0</span>
+                </div>
+                <div class="lista-tarefas" id="col-concluidas"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
